@@ -30,10 +30,10 @@ h1 {
 .train-button {
   margin-bottom: 15px;
   padding: 0;
-  background-color: transparent; 
-  color: #000; 
-  border: none; 
-  cursor: pointer;  
+  background-color: transparent;
+  color: #000;
+  border: none;
+  cursor: pointer;
   font-size: 16px;
   align-self: center;
 }
@@ -49,16 +49,12 @@ h1 {
   text-decoration: none;
 }
 
-.train-button:disabled {
-  cursor: not-allowed;
-}
-
 .chat-history {
-  display: flex; 
+  display: flex;
   flex-direction: column;
   flex-grow: 1;
   overflow-y: auto;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
   padding-right: 5px;
 }
 
@@ -67,9 +63,9 @@ h1 {
   padding: 10px 15px;
   margin-bottom: 15px;
   word-wrap: break-word;
+  white-space: pre-wrap;
   line-height: 1.4;
-  width: fit-content; /* Đảm bảo khung tin nhắn chỉ ôm sát chữ, không bị kéo dài 100% */
-  /* Bỏ display: inline-block ở đây đi */
+  width: fit-content;
 }
 
 .message p {
@@ -78,13 +74,13 @@ h1 {
 
 .user {
   background-color: #d1f7ff;
-  align-self: flex-end; /* Đẩy tin nhắn người dùng sang phải */
+  align-self: flex-end;
   border-radius: 15px 15px 0 15px;
 }
 
 .bot {
   background-color: #f0f0f0;
-  align-self: flex-start; /* Đẩy tin nhắn bot sang trái */
+  align-self: flex-start;
   border-radius: 15px 15px 15px 0;
 }
 
@@ -92,17 +88,22 @@ h1 {
 .input-container {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   width: 100%;
 }
 
 .input-field {
   flex-grow: 1;
-  padding: 10px;
-  border-radius: 25px;
+  padding: 10px 14px;
+  border-radius: 18px;
   border: 1px solid #ddd;
   margin-right: 10px;
   font-size: 14px;
+  font-family: inherit;
+  line-height: 1.4;
+  resize: none;
+  max-height: 100px;
+  overflow-y: auto;
 }
 
 .submit-button {
@@ -121,10 +122,9 @@ h1 {
   cursor: not-allowed;
 }
 
-/* Error message */
 .error-message {
   color: red;
   text-align: center;
   font-size: 14px;
-  margin-top: 10px;
+  margin-top: 8px;
 }

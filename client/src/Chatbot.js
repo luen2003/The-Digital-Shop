@@ -14,8 +14,7 @@ function Chatbot() {
   const [isTraining, setIsTraining] = useState(false);
 
   const dispatch = useDispatch();
-  
-  // Fetch lists of discounts, products, and users from Redux store
+
   const discountList = useSelector((state) => state.discountListAll);
   const productList = useSelector((state) => state.productListAll);
   const userList = useSelector((state) => state.userListAll);
@@ -31,23 +30,22 @@ function Chatbot() {
   }, [dispatch]);
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!message) return;
+    if (e) e.preventDefault();
+    if (!message.trim() || isLoading) return;
 
     setIsLoading(true);
     setError(null);
 
-    const newMessage = { sender: "user", text: message };
+    const userText = message;
+    const newMessage = { sender: "user", text: userText };
     setChatHistory((prevHistory) => [...prevHistory, newMessage]);
     setMessage("");
 
     try {
-      // Gửi câu hỏi đến server API
-      const response = await axios.post('/api/chat', {
-        message: message,  // Chỉ gửi tin nhắn tiếng Việt
+      const response = await axios.post("/api/chat", {
+        message: userText,
       });
 
-      // Cập nhật câu trả lời của bot
       const botMessage = {
         sender: "bot",
         text: response.data.answer || "Bot không có câu trả lời cho câu hỏi này.",
@@ -60,13 +58,20 @@ function Chatbot() {
     }
   };
 
+  // Xử lý Enter để gửi, Shift + Enter để xuống dòng
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSubmit(e);
+    }
+  };
+
   const handleTrainBot = async () => {
     setIsTraining(true);
     setError(null);
     try {
-      // Gửi yêu cầu huấn luyện bot
-      await axios.post('/api/train');
-      alert('Chatbot đã được huấn luyện thành công!');
+      await axios.post("/api/train");
+      alert("Chatbot đã được huấn luyện thành công!");
     } catch (error) {
       setError("Có lỗi xảy ra khi huấn luyện chatbot.");
     } finally {
@@ -79,7 +84,11 @@ function Chatbot() {
       <div className="chat-box">
         <h1>Chatbot</h1>
 
-        <button onClick={handleTrainBot} disabled={isTraining} className="train-button">
+        <button
+          onClick={handleTrainBot}
+          disabled={isTraining}
+          className="train-button"
+        >
           {isTraining ? "Đang huấn luyện..." : "Huấn luyện lại bot"}
         </button>
 
@@ -92,12 +101,13 @@ function Chatbot() {
         </div>
 
         <form onSubmit={handleSubmit} className="input-container">
-          <input
-            type="text"
+          <textarea
             value={message}
             onChange={(e) => setMessage(e.target.value)}
+            onKeyDown={handleKeyDown}
             placeholder="Nhập câu hỏi của bạn..."
             className="input-field"
+            rows={1}
           />
           <button type="submit" className="submit-button" disabled={isLoading}>
             {isLoading ? "Đang gửi..." : "Gửi"}
